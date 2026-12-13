@@ -29,7 +29,7 @@ $$
 \max_\pi \sum_{t=1}^T r_t(x_t,a_t)\\ 
 \text{s.t.}\quad \sum_{t=1}^T c_t(x_t,a_t)\le 0
 $$
-然后谈了一下 BwK 问题和公平性约束问题的转化，大体上和 [Combinatorial Bandits with Linear Constraints Beyond Knapsacks and Fairness](https://phlzy.github.io/2026/01/04/NeurIPS-2022-Combinatorial_Bandits_with_Linear_Constraints_Beyond_Knapsacks_and_Fairness/) 里面讲的是一样的。
+然后谈了一下 BwK 问题和公平性约束问题的转化，大体上和 [Combinatorial Bandits with Linear Constraints Beyond Knapsacks and Fairness](/2026/01/04/NeurIPS-2022-Combinatorial_Bandits_with_Linear_Constraints_Beyond_Knapsacks_and_Fairness/) 里面讲的是一样的。
 
 Regret 的定义还是 pseudo regret，依赖上下文 $x$ 的静态最优：
 $$
