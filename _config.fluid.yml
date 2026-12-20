@@ -75,7 +75,7 @@ post:
 
 # 以下是可选的美化配置，你可以稍后调整
 navbar:
-  blog_title: "Maelstrom Portal" # 导航栏左侧的标题
+  blog_title: "klaviernox atelier" # 导航栏左侧的标题
   menu:
     - { key: "home", link: "/", icon: "iconfont icon-home-fill" }
     - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill" }
