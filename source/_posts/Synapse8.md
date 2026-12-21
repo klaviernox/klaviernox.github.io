@@ -10,7 +10,7 @@ math: true
 
 <!--more-->
 
-# Proof of Theorem 3
+# Proof
 
 这里我们采用标准的在线凸优化（Online Convex Optimization, OCO）与组合半老虎机（Combinatorial Semi-Bandit）证明框架。
 
@@ -87,11 +87,9 @@ $$
 R_T := \max_{x^\star \in \Xi} \mathbb{E}\left[ \sum_{t=1}^T \langle \ell_t, X_t - x^\star \rangle \right]
 $$
 
-下面先给出基于**显式均匀探索 + 全局 $L_1 / L_\infty$ 强凸性（Pinsker + Hölder）**的证明（路线 B），随后在第 3 节给出利用**负熵局部范数（二阶曲率抵消方差）**直接取得最优 $\tilde{O}(\sqrt{T})$ 悔界的紧证明（路线 A）。
+下面先给出基于**显式均匀探索 + 全局 $L_1 / L_\infty$ 强凸性（Pinsker + Hölder）**的证明，随后在第 3 节给出利用**负熵局部范数（二阶曲率抵消方差）**直接取得最优 $\tilde{O}(\sqrt{T})$ regret bound 的紧证明。
 
----
-
-## 2. Proof via Explicit Exploration & Global $L_1 / L_\infty$ Bound（路线 B）
+## 2. Proof via Explicit Exploration & Global $L_1 / L_\infty$ Bound
 
 ### 2.1 探索混合与无偏归约
 
@@ -110,7 +108,7 @@ $$
 \Vert \hat{\ell}_t \Vert_\infty \le G := \frac{C_{\max}}{\gamma p_{\min}}
 $$
 
-现在将真实悔界归约到 FTRL 主序列 $\{x_t\}$ 上。由采样无偏性 $\mathbb{E}[X_t \mid \mathcal{F}_{t-1}] = \tilde{x}_t$ 及全期望公式：
+现在将真实 regret bound 归约到 FTRL 主序列 $\{x_t\}$ 上。由采样无偏性 $\mathbb{E}[X_t \mid \mathcal{F}_{t-1}] = \tilde{x}_t$ 及全期望公式：
 $$
 \mathbb{E}\left[\sum_{t=1}^T \langle \ell_t, X_t - x^\star \rangle\right] = \mathbb{E}\left[\sum_{t=1}^T \langle \ell_t, \tilde{x}_t - x^\star \rangle\right]
 $$
@@ -123,7 +121,7 @@ $$
 \mathbb{E}\left[\sum_{t=1}^T \langle \ell_t, X_t - x^\star \rangle\right] \le \mathbb{E}\left[\sum_{t=1}^T \langle \hat{\ell}_t, x_t - x^\star \rangle\right] + \gamma B C_{\max} T
 $$
 
-接下来只需对样本路径上的 FTRL 伪悔界 $\sum_{t=1}^T \langle \hat{\ell}_t, x_t - x^\star \rangle$ 给出上界。定义第 $t$ 轮 FTRL 目标函数：
+接下来只需对样本路径上的 FTRL 伪 regret bound  $\sum_{t=1}^T \langle \hat{\ell}_t, x_t - x^\star \rangle$ 给出上界。定义第 $t$ 轮 FTRL 目标函数：
 $$
 F_t(x) = \langle x, \hat{L}_{t-1} \rangle + \frac{1}{\eta} \mathscr{R}(x), \qquad x_t = \mathop{\mathrm{arg\,min}}_{x \in \Xi} F_t(x)
 $$
@@ -199,11 +197,11 @@ $$
 $$
 \sum_{t=1}^T \langle \hat{\ell}_t, x_t - x^\star \rangle \le B \left( \frac{\ln m}{\eta} + 4 \eta G^2 T \right)
 $$
-取平衡两项的步长 $\eta = \sqrt{\frac{\ln m}{4 T G^2}}$，则上式右端化为 $4 B G \sqrt{T \ln m}$。将 $G = \frac{C_{\max}}{\gamma p_{\min}}$ 代回，并加上 2.1 节的探索偏差项 $\gamma B C_{\max} T$，总期望悔界满足：
+取平衡两项的步长 $\eta = \sqrt{\frac{\ln m}{4 T G^2}}$，则上式右端化为 $4 B G \sqrt{T \ln m}$。将 $G = \frac{C_{\max}}{\gamma p_{\min}}$ 代回，并加上 2.1 节的探索偏差项 $\gamma B C_{\max} T$，总期望 regret bound 满足：
 $$
 R_T \le \gamma B C_{\max} T + \frac{4 B C_{\max} \sqrt{T \ln m}}{\gamma p_{\min}}
 $$
-进一步选取探索率 $\gamma = \min\left\{1,\, \left(\frac{4 \sqrt{\ln m}}{p_{\min} \sqrt{T}}\right)^{1/2}\right\}$（并代入 $p_{\min} \ge \frac{1}{m}$），当 $T \ge 16 m^2 \ln m$ 时可得亚线性悔界：
+进一步选取探索率 $\gamma = \min\left\{1,\, \left(\frac{4 \sqrt{\ln m}}{p_{\min} \sqrt{T}}\right)^{1/2}\right\}$（并代入 $p_{\min} \ge \frac{1}{m}$），当 $T \ge 16 m^2 \ln m$ 时可得亚线性 regret bound：
 $$
 R_T \le 4 B C_{\max} p_{\min}^{-1/2} (\ln m)^{1/4} T^{3/4} \le 4 B C_{\max} \sqrt{m}\, (\ln m)^{1/4} T^{3/4} = \tilde{O}\big(B C_{\max} \sqrt{m}\, T^{3/4}\big)
 $$
@@ -214,7 +212,7 @@ $$
 > $$
 > \mathbb{E}\left[\|\hat{\ell}_t\|_\infty^2 \;\Big|\; \mathcal{F}_{t-1}\right] \le \sum_{e=1}^m \mathbb{E}\left[\frac{\ell_{t, e}^2}{q_e(t)^2}\mathbf{1}\{e \in \rho_t\} \;\Big|\; \mathcal{F}_{t-1}\right] = \sum_{e=1}^m \frac{\ell_{t, e}^2}{q_e(t)} \le \frac{m C_{\max}^2}{\gamma p_{\min}}
 > $$
-> 此时 $1/\gamma^2$ 降为 $1/\gamma$，总悔界变为：
+> 此时 $1/\gamma^2$ 降为 $1/\gamma$，regret bound 变为：
 > $$
 > R_T \le \gamma B C_{\max} T + B \left( \frac{\ln m}{\eta} + \frac{4 \eta m C_{\max}^2 T}{\gamma p_{\min}} \right)
 > $$
@@ -223,11 +221,9 @@ $$
 > R_T = O\Big( B C_{\max} (m^2 \ln m)^{1/3} T^{2/3} \Big)
 > $$
 
----
+## 3. 更紧的局部范数证明：直达最优 $\tilde{O}(\sqrt{T})$
 
-## 3. 更紧的局部范数证明：直达最优 $\tilde{O}(\sqrt{T})$（路线 A）
-
-为什么路线 B 即便精细取期望也只能停在 $O(T^{2/3})$？根源在于 2.3 节用广义 Pinsker 不等式将负熵的坐标曲率 $\nabla^2 \mathscr{R}(x) = \mathrm{diag}(1/x_1, \dots, 1/x_m)$ 粗暴压成了全局常数 $\frac{1}{2B}$：当某条边的概率 $x_{t, e}$ 很小时，估计器方差 $\mathbb{E}[\hat{\ell}_e(t)^2 \mid \mathcal{F}_{t-1}] = \ell_{t, e}^2 / x_{t, e}$ 很大，但负熵在该坐标上的曲率 $1 / x_{t, e}$ **同样很大**！只要不在中途丢掉坐标级的 Bregman 散度，两者就能精确抵消，**甚至完全不需要显式探索（取 $\gamma = 0$，直接按 $\tilde{x}_t = x_t$ 采样）**。
+为什么前面的证明即便精细取期望也只能停在 $O(T^{2/3})$？根源在于 2.3 节用广义 Pinsker 不等式将负熵的坐标曲率 $\nabla^2 \mathscr{R}(x) = \mathrm{diag}(1/x_1, \dots, 1/x_m)$ 粗暴压成了全局常数 $\frac{1}{2B}$：当某条边的概率 $x_{t, e}$ 很小时，估计器方差 $\mathbb{E}[\hat{\ell}_e(t)^2 \mid \mathcal{F}_{t-1}] = \ell_{t, e}^2 / x_{t, e}$ 很大，但负熵在该坐标上的曲率 $1 / x_{t, e}$ **同样很大**！只要不在中途丢掉坐标级的 Bregman 散度，两者就能精确抵消，**甚至完全不需要显式探索（取 $\gamma = 0$，直接按 $\tilde{x}_t = x_t$ 采样）**。
 
 *（注：由于每条边均在某条有效路径上，存在 $\mu_0 \in \Xi$ 使 $\mu_{0, e} > 0$；而当 $x_e \to 0^+$ 时 $\frac{\partial \mathscr{R}}{\partial x_e} = 1 + \ln x_e \to -\infty$，故在任意有限轮 $t$，极小值点 $x_t$ 严格落在相对内部，满足 $q_e(t) = x_{t, e} > 0$，重要性加权估计器天然良定义。）*
 
@@ -270,13 +266,13 @@ $$
 \mathbb{E}\left[ \sum_{e=1}^m x_{t, e} \hat{\ell}_e(t)^2 \;\Big|\; \mathcal{F}_{t-1} \right] = \sum_{e=1}^m x_{t, e} \cdot \frac{\ell_{t, e}^2}{x_{t, e}^2} \cdot x_{t, e} = \sum_{e=1}^m \ell_{t, e}^2 \le m C_{\max}^2
 $$
 
-### 3.3 最优悔界（Theorem 3 最终结论）
+### 3.3 最优 regret bound（Theorem 3 最终结论）
 
 将直径项上界 $\frac{B \ln m}{\eta}$（2.2 节）与上述单步稳定项期望上界 $\frac{\eta}{2} m C_{\max}^2$ 对 $t = 1, \dots, T$ 求和（这里 $\gamma = 0$，无探索偏差项），得到：
 $$
 R_T \le \frac{B \ln m}{\eta} + \frac{\eta}{2} m C_{\max}^2 T
 $$
-取最优步长 $\eta = \sqrt{\frac{2 B \ln m}{m C_{\max}^2 T}}$，即证得组合半老虎机在线最短路的经典 $\tilde{O}(\sqrt{T})$ 悔界（Audibert, Bubeck & Lugosi, 2014）：
+取最优步长 $\eta = \sqrt{\frac{2 B \ln m}{m C_{\max}^2 T}}$，即证得 Combinatorial Semi-Bandit 在线最短路的经典 $\tilde{O}(\sqrt{T})$ regret bound（Audibert, Bubeck & Lugosi, 2014）：
 
 > **Theorem 3**：在边数为 $m$、最长简单路径长度不超过 $B$、每轮边成本满足 $\ell_t \in [0, C_{\max}]^m$ 的 semi-bandit 在线最短路问题中，采用非归一化负熵正则的 FTRL 算法（无需显式探索，取 $\eta = \sqrt{\frac{2 B \ln m}{m C_{\max}^2 T}}$），其 $T$ 轮期望静态悔界满足：
 > $$
