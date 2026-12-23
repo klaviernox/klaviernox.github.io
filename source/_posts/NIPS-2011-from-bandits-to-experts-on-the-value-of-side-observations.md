@@ -1,5 +1,5 @@
 ---
-title: From Bandits to Experts: On the Value of Side-Observations
+title: "From Bandits to Experts: On the Value of Side-Observations"
 date: 2026-01-02
 tags: [bandits]
 categories: [Literature Review]

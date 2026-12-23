@@ -1,5 +1,5 @@
 ---
-title: CP-KV Sharding: Breaking the KV CapacityWall in Context Parallelism for Long-Context LLM Serving
+title: "CP-KV Sharding: Breaking the KV Capacity Wall in Context Parallelism for Long-Context LLM Serving"
 date: 2026-12-23
 tags: [infra]
 categories: [Literature Review]
