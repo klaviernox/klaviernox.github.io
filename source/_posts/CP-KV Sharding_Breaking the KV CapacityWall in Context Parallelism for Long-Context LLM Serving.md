@@ -25,7 +25,9 @@ math: true
 > **容易踩的坑**：MoE+DSA 模型如果只切分 MLA KV 而保留 `index_k` 复制，CP=8 时等效单 token 体积会膨胀 $(47700 + 7 \times 21 \times 132)/47700 \approx 1.41\times$，直接吃掉约 **29%** 的理论扩容上限（最多只能扩到 5.69×）。
 
 **为什么不用 SGLang 官方的 `LAYER-SPLIT`？**
+
 `LAYER-SPLIT` 按 Transformer 层段切分 KV，虽能恢复 HBM 容量，但有两个硬伤：
+
 - **全池广播开销 $O(C_{\text{L1}})$**：每层执行前，持有该层的 rank 会把**整个已分配的 KV 池**广播给其他卡，与当前请求长度无关，哪怕 100% Cold Miss 也要播，严重拖累长上下文和冷启动 TTFT。
 - **层索引耦合**：每张卡只存 $\lceil L/N_{\text{cp}} \rceil$ 层，不仅原生拒绝 Pipeline Parallelism（PP），在同时开启 Host HiCache + MTP 投机解码时，MTP 草稿层带着全局层号 `layer_id = L` 去索引压缩后的主机层表，还会直接触发 `IndexError`。
 
