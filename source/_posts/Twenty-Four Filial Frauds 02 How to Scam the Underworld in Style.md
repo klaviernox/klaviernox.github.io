@@ -1,6 +1,6 @@
 ---
 title: 伪二十四孝其二·戏彩娱亲
-date: 2026-10-25
+date: 2026-10-24
 tags: [synthetic lore]
 categories: [Essays]
 math: true

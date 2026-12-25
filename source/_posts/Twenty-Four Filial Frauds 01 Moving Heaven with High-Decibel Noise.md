@@ -1,6 +1,6 @@
 ---
 title: 伪二十四孝其一·孝感动天
-date: 2026-10-25
+date: 2026-10-23
 tags: [synthetic lore]
 categories: [Essays]
 math: true

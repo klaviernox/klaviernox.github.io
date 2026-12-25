@@ -1,6 +1,6 @@
 ---
 title: 伪二十四孝其三·鹿乳奉亲
-date: 2026-10-26
+date: 2026-10-25
 tags: [synthetic lore]
 categories: [Essays]
 math: true
