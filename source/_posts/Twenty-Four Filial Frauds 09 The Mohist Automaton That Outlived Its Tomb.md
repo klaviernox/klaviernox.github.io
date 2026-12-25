@@ -1,6 +1,6 @@
 ---
 title: 伪二十四孝其九·埋儿奉母
-date: 2026-11-01
+date: 2026-12-25
 tags: [synthetic lore]
 categories: [Essays]
 math: true
