@@ -1,6 +1,6 @@
 ---
 title: 伪二十四孝其十·卖身葬父
-date: 2026-10-26
+date: 2026-12-26
 tags: [synthetic lore]
 categories: [Essays]
 math: true
